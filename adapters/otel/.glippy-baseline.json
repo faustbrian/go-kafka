@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "instrumentation.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "4253bde442e0a0c01e799e45515f59031f746b28bcdba2ca4aae58cf7ec5f018",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "instrumentation.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "833430554fde18487d369a0f14f7d0306b6c3a292a49784df2ddd055f7259a78",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "instrumentation.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "db6189ea9dfd66bcac5d1acf9d3be7218d77289b8f687144498b2b2129624dea",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "observation_contract_test.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "c6e84138964ea687e472801d96710aa71edd77954ed0e1960345cb55068e5037",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "observer_test.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "2a9d938b6f13d186af99f5195b230af2643e2e279e0781dacd127cbceec52844",
+      "count": 1
+    }
+  ]
+}
