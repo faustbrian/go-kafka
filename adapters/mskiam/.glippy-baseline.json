@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "defer-in-loop",
+      "path": "hardening_test.go",
+      "message_key": "defer-in-loop",
+      "source_fingerprint": "984abfd6b4a005e1770f7f1182d971cabffe2e89912cc1f0ffdba037a1ba30ae",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "provider.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "833430554fde18487d369a0f14f7d0306b6c3a292a49784df2ddd055f7259a78",
+      "count": 1
+    },
+    {
+      "rule_id": "sentinel-error-comparison",
+      "path": "provider.go",
+      "message_key": "error-comparison",
+      "source_fingerprint": "b0600be279fd0d812f004261d0627ef2c91e34473b0a3aefcb5b85e11aa3a3ec",
+      "count": 1
+    }
+  ]
+}
