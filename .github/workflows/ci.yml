@@ -49,6 +49,12 @@ jobs:
             go doc . >/dev/null
             go test -run '^Example' .
           )
+      # go-library-tools ran this module's tests with its declared
+      # integration tag; the tests start their own pinned Kafka brokers
+      # through testcontainers on the runner's Docker.
+      - name: Client benchmark integration tests
+        working-directory: benchmarks/clients
+        run: go test -tags=integration -count=1 -timeout=20m ./...
       - name: MSK IAM conformance
         working-directory: adapters/mskiam
         run: |

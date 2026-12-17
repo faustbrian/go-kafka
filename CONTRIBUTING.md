@@ -62,7 +62,9 @@ hostile fetch boundary, select one target:
 GOWORK=off go test . -run '^$' -fuzz '^FuzzFetchDecompression$' -fuzztime=2s -timeout=2m
 ```
 
-Real-broker tests need Docker and do not run in CI. Select affected real-broker
+CI also runs the `benchmarks/clients` tests with the `integration` tag, which
+start pinned Kafka brokers through Docker. The root and adapter real-broker
+suites need Docker and do not run in CI. Select affected real-broker
 integration with `GOWORK=off go test -tags=integration -count=1 -timeout=20m ./...`
 and interoperability with `GOWORK=off go test -tags=interoperability -count=1 -timeout=20m ./...`
 inside the owning module when broker/protocol behavior changes. Report
