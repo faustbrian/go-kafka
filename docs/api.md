@@ -501,4 +501,4 @@ of `CompressionCodec` values. An empty list defaults to Snappy followed by no
 compression. Duplicate codecs and ineffective orders are rejected, and
 `CompressionNone` may appear only last.
 
-The canonical machine-checked exported API is in `api/baseline.txt`.
+CI checks the exported API against each pull request's base with apidiff.

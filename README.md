@@ -83,18 +83,13 @@ Start with the [documentation index](docs/README.md), [compatibility matrix](doc
 The [detailed reference](docs/reference.md) preserves the complete producer,
 consumer, replay, inspection, and lifecycle contracts.
 
-Browse the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Integration and data movement family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection)
-to compare Kafka with companion libraries and optional adapters.
-
 ## Development
 
-Use Go 1.27.4 and the verified public Tools v2.1.3 binary; public minima remain
-Go 1.27.0. `make check` and `make ci` select bounded checks; `make check-full`
-selects the unchanged full campaigns. Backend and managed-service changes
-also need their affected real integration/interoperability evidence. See
+Use Go 1.27.4; public minima remain Go 1.27.0. Run `scripts/check.sh` for the
+same checks CI runs. Backend and managed-service changes also need their
+affected real integration/interoperability evidence. See
 [contributing](CONTRIBUTING.md#verification) for standalone tests, seed versus
-active fuzzing, optional mutation, nested modules and tooling installation.
+active fuzzing and nested modules.
 
 ## License
 

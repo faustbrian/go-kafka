@@ -421,8 +421,9 @@ and [`replay_example_test.go`](../replay_example_test.go).
 
 ## Development
 
-Run `make check` for bounded checks or `make check-full` for full qualification.
-`make -f verification/package.mk conformance` exercises the public `kafkatest` producer,
+Run `scripts/check.sh` for the same checks CI runs.
+`go test -tags=interoperability -run '^(TestPublicConformance|TestAuthenticationProviderFuncConformance|TestObserverPolicyConformance)$' -count=1 -timeout=5m ./...`
+exercises the public `kafkatest` producer,
 consumer, transaction, replay, inspector, authentication-provider, and observer
 contracts against the pinned single-broker fixture and deterministic provider
 implementations. With Docker available, explicitly selected

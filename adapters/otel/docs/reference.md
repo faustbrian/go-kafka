@@ -401,7 +401,7 @@ Observable interpretation choices remain covered by the
 source history retained by the predecessor module.
 
 ```sh
-make check
+scripts/check.sh # from the repository root
 ```
 
 The canonical-path module gate covers formatting, vet, unit tests, exact

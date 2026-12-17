@@ -71,10 +71,6 @@ additional guarantees beyond the documented module boundary.
 This module follows Semantic Versioning. Report vulnerabilities through the
 [parent security policy](../../SECURITY.md).
 
-See the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and [Integration and data movement family guidance](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection)
-for package selection and companion integrations.
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
