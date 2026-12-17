@@ -299,7 +299,7 @@ run alone does not change either MSK mode from unverified to supported.
 ## Verification
 
 ```sh
-make check
+scripts/check.sh # from the repository root
 ```
 
 The local module contract covers formatting, vet, tests, race detection, exact

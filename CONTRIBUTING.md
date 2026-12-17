@@ -3,8 +3,8 @@
 ## Before Editing
 
 1. Read [`AGENTS.md`](AGENTS.md) and the affected module's current docs.
-2. Run `make inventory` and the narrow baseline gate for the module.
-3. Identify owned dependencies and reverse dependants in `modules.json`.
+2. Run the narrow baseline tests for the module.
+3. Identify direct consumers of any changed public contract.
 4. Preserve unrelated work and maintained fixtures.
 
 ## Changes
@@ -39,89 +39,51 @@ that hide a failing package.
 
 ## Verification
 
-Use Go 1.27.4; public module minima remain Go 1.27.0. An isolated checkout
-needs no sibling repositories or coordination goal files. Begin with root
-deterministic tests and one active target when its hostile fetch boundary
-changes, using a disposable cache per bounded session:
+`scripts/check.sh` runs the same checks as CI: `go vet`, `go test -race`, the
+glippy lint configured in `.glippy.toml`, govulncheck and gosec. Tool versions
+are pinned in `tools/go.mod`, so the Go toolchain is the only prerequisite.
+Run one step with `scripts/check.sh test` (or `vet`, `lint`, `vuln`, `gosec`).
+`API_BASE=<commit> scripts/check.sh api` fails on incompatible API changes
+since that commit; CI runs it against the pull request's base.
+
+Use Go 1.27.4; public module minima remain Go 1.27.0. The race-enabled root
+tests include the observer-reentry, rebalance-shutdown and cancelled-runner
+assertions; these owned backend assertions are not real broker, ACL or
+credential-rotation proof. `adapters/otel`, `adapters/service` and
+`benchmarks/clients` run without the race detector, and `benchmarks/clients` is
+not API-compared, as before.
+
+CI also runs each module's package-contract documentation checks, the
+`adapters/mskiam` conformance tests (including the `msk` tag) and a
+10,000-iteration fuzz smoke for all 18 native fuzz targets. For a changed
+hostile fetch boundary, select one target:
 
 ```bash
-(
-  set -eu
-  GOCACHE="$(mktemp -d)"
-  export GOCACHE
-  trap 'rm -rf "${GOCACHE}"' EXIT
-  GOWORK=off go test ./...
-  GOWORK=off go test . -run '^$' -fuzz '^FuzzFetchDecompression$' -fuzztime=2s -timeout=2m
-)
+GOWORK=off go test . -run '^$' -fuzz '^FuzzFetchDecompression$' -fuzztime=2s -timeout=2m
 ```
 
-Deterministic tests execute fuzz seeds/corpus, not active fuzzing. They omit
-intentional nested modules and integration/interoperability tags. Install the
-public v2.4.0 binary archive for your platform from
-[go-library-tools releases](https://github.com/faustbrian/go-library-tools/releases/tag/v2.4.0),
-checking `checksums.txt` against `.golib.yaml` and the archive against that
-checksum set. Put the extracted `golib` binary on `PATH`, or select it through
-`GOLIB`; do not build Tools from source. CI uses this public release and checks
-out its immutable reusable workflow source.
-
-Run adjacent commands in one disposable-cache session as shown above:
-
-```bash
-make inventory
-make check
-make ci
-make specification-check
-golib check --local --module adapters/mskiam
-golib mutation --module . --package .
-```
-
-`make check` and `make ci` select the bounded local contract. The root race
-runs once with a two-minute timeout: observer reentry cannot fence or close
-the consumer; successful rebalance shutdown closes the backend exactly once;
-cancelled record and batch runners admit no handler or commit. These owned
-backend assertions are not real broker, ACL or credential-rotation proof.
-Base-free checks run seeds/corpus; changed-source CI selects causal active
-fuzz smoke. Optional mutation selects one production package, one worker and
-a twenty-minute deadline. Offline specification checking is ordinary.
-Nested modules retain independent public contracts and dependency baselines;
-native checks run inside the selected module with `GOWORK=off`. The
-`benchmarks/clients` integration tag retains its owned broker fixtures even
-though the service catalog is empty; all-module checks are not necessarily
-Docker-free.
-
-Select full qualification and release rehearsal explicitly:
-
-```bash
-make check-full
-make specification-check-online
-make -f verification/package.mk conformance
-make -f verification/package.mk interoperability
-golib api check
-golib release dry-run --module .
-```
-
-Full checks retain all 18 fuzz targets at 10000x/20m, both 100ms/20m benchmark
-operations, five 10m package-contract operations and all conformance,
-interoperability, API and mutation declarations. Select affected real-broker
+Real-broker tests need Docker and do not run in CI. Select affected real-broker
 integration with `GOWORK=off go test -tags=integration -count=1 -timeout=20m ./...`
-inside its owning module when broker/protocol behavior changes. Online
-authority checks and independently released modules' own release rehearsals
-remain explicit. Scheduled CI uses the shared bounded route, not an automatic
-full broker matrix. Report unavailable or failing commands; bounded checks
-alone do not establish release qualification.
+and interoperability with `GOWORK=off go test -tags=interoperability -count=1 -timeout=20m ./...`
+inside the owning module when broker/protocol behavior changes. Report
+unavailable or failing commands; a local pass alone does not establish release
+qualification.
+
+glippy accepts the existing findings recorded in each module's `.glippy-baseline.json`; new
+findings fail. Fix a finding, or suppress it inline with
+`//glippy:ignore <rule> <reason>`. Regenerate the baseline after fixing
+findings with:
+
+```bash
+GOWORK=off go tool -modfile=tools/go.mod glippy lint --config=.glippy.toml --generate-baseline=.glippy-baseline.json ./...
+```
+
+Secret scanning runs gitleaks with `.gitleaks.toml`. Reviewed false positives
+go in `.gitleaksignore` as exact finding fingerprints.
 
 ## Adding A Module
 
 Follow [repository structure policy](AGENTS.md#repository-structure). New modules
-require an explicit purpose, ownership boundary, dependency review, package
-catalog entry, full quality gates, documentation, changelog, license, security
-policy, compatibility plan, and release dry-run.
-
-## Source Documentation
-
-Install the checksum-pinned public verifier declared in `.golib.yaml`.
-`make source-docs-check` validates objective Go comment, marker, link and
-generated-producer structure; `make check`, `make check-full` and `make ci`
-require it before their existing checks. Shared CI runs the same strict
-contract and includes its result in Required. This is structural enforcement,
-not a substitute for source-truth review or behavioral verification.
+require an explicit purpose, ownership boundary, dependency review, full
+quality gates, documentation, changelog, license, security policy and
+compatibility plan.

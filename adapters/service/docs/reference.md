@@ -198,7 +198,7 @@ exported by this module.
 ## Verification
 
 ```sh
-make check
+scripts/check.sh # from the repository root
 ```
 
 The canonical-path module gate covers formatting, vet, unit tests, exact
